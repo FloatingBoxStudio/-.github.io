@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASTER 卡密后台</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>ASTER 卡密后台</h1>
+  <div class="top">
+    <input id="q" placeholder="搜索：编号 / 软件名 / 卡密" oninput="doSearch()">
+    <button onclick="loadAll()">刷新</button>
+    <button class="gray" onclick="logout()">退出</button>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>卡密管理</h2>
+    <div class="row">
+      <label>数量 <input id="cnt" type="number" value="10" min="1" max="10000" style="width:90px"></label>
+      <label>每段长度 <input id="seglen" type="number" value="6" min="2" max="16" style="width:70px"></label>
+      <label>有效期 <input id="val" type="number" value="30" min="0" style="width:80px"></label>
+      <select id="unit">
+        <option value="s">秒</option>
+        <option value="m">分</option>
+        <option value="h">时</option>
+        <option value="d" selected>天</option>
+        <option value="mo">月</option>
+        <option value="y">年</option>
+      </select>
+      <span style="color:#8b95a1;font-size:12px">0=永久</span>
+      <button onclick="genKeys()">批量生成</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <input id="newkey" placeholder="自定义卡密：Xxx-Xxx-Xxx" style="width:220px">
+      <button onclick="addKey()">添加</button>
+    </div>
+    <div id="genOut" class="genout"></div>
+    <table>
+      <thead><tr><th>卡密</th><th>创建时间</th><th>到期时间</th><th>操作</th></tr></thead>
+      <tbody id="keysTb"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>注入记录</h2>
+    <table>
+      <thead><tr><th>编号</th><th>软件</th><th>卡密</th><th>设备</th><th>时间</th></tr></thead>
+      <tbody id="recTb"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>用户</h2>
+    <table>
+      <thead><tr><th>编号</th><th>软件</th><th>卡密</th><th>设备</th><th>管理员</th><th>状态</th><th>操作</th></tr></thead>
+      <tbody id="userTb"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>软件文件（上传 / 下载）</h2>
+    <div class="row">
+      <input type="file" id="fileIn">
+      <button onclick="uploadFile()">上传文件</button>
+      <span style="color:#8b95a1;font-size:12px">别人注入后的软件包传上来，这里就能下载</span>
+    </div>
+    <table>
+      <thead><tr><th>文件名</th><th>大小</th><th>上传时间</th><th>操作</th></tr></thead>
+      <tbody id="fileTb"></tbody>
+    </table>
+  </section>
+</main>
+<script src="/static/dashboard.js"></script>
+</body>
+</html>
